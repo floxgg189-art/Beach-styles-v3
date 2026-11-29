@@ -17,7 +17,6 @@ loom {
 	mods {
 		"beach-styles" {
 			sourceSet sourceSets.main
-			sourceSet sourceSets.client
 		}
 	}
 }
