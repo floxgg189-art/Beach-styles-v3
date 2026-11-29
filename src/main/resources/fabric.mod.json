@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "beachstyles",
+  "version": "1.0.0",
+  "name": "Beach Styles",
+  "description": "Resourcepack Mixer & Custom Styles",
+  "authors": [
+    "Beach Styles"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "de.beachstyles.mod.BeachStylesClient"
+    ]
+  },
+  "mixins": [
+    "beachstyles.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "fabric-api": "*"
+  }
+}
