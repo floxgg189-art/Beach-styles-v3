@@ -2,6 +2,7 @@ package de.beachstyles.mod.client;
 
 import de.beachstyles.mod.core.*;
 import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -73,6 +74,13 @@ public class BeachStylesScreen extends Screen {
             .toList();
     }
 
+    private void drawBoxBorder(DrawContext context, int x, int y, int w, int h, int color) {
+        context.fill(x, y, x + w, y + 1, color);
+        context.fill(x, y + h - 1, x + w, y + h, color);
+        context.fill(x, y, x + 1, y + h, color);
+        context.fill(x + w - 1, y, x + w, y + h, color);
+    }
+
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         context.fill(0, 0, this.width, this.height, 0xE60B121C);
@@ -141,7 +149,7 @@ public class BeachStylesScreen extends Screen {
             int border = selected ? 0xFF38BDF8 : (hovered ? 0xFF33557A : 0xFF1E324A);
 
             context.fill(x, y, x + cardW, y + cardH, bg);
-            context.drawBorder(x, y, cardW, cardH, border);
+            drawBoxBorder(context, x, y, cardW, cardH, border);
 
             int iconSize = 54;
             int iconX = x + (cardW - iconSize) / 2;
@@ -160,7 +168,10 @@ public class BeachStylesScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+
         if (mouseX >= 6 && mouseX <= SIDEBAR_WIDTH - 6 && mouseY >= HEADER_HEIGHT + 6 && mouseY <= this.height - FOOTER_HEIGHT - 6) {
             Category[] cats = Category.values();
             int catItemH = 22;
@@ -202,7 +213,7 @@ public class BeachStylesScreen extends Screen {
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
@@ -210,17 +221,4 @@ public class BeachStylesScreen extends Screen {
         if (mouseX < SIDEBAR_WIDTH) {
             int maxSidebarScroll = Math.max(0, Category.values().length - ((this.height - HEADER_HEIGHT - FOOTER_HEIGHT - 12) / 22));
             if (verticalAmount < 0 && sidebarScroll < maxSidebarScroll) sidebarScroll++;
-            else if (verticalAmount > 0 && sidebarScroll > 0) sidebarScroll--;
-            return true;
-        } else {
-            if (verticalAmount < 0) gridScroll++;
-            else if (verticalAmount > 0 && gridScroll > 0) gridScroll--;
-            return true;
-        }
-    }
 
-    @Override
-    public void close() {
-        if (this.client != null) this.client.setScreen(this.parent);
-    }
-}
