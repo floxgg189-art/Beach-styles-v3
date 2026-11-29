@@ -221,4 +221,18 @@ public class BeachStylesScreen extends Screen {
         if (mouseX < SIDEBAR_WIDTH) {
             int maxSidebarScroll = Math.max(0, Category.values().length - ((this.height - HEADER_HEIGHT - FOOTER_HEIGHT - 12) / 22));
             if (verticalAmount < 0 && sidebarScroll < maxSidebarScroll) sidebarScroll++;
+            else if (verticalAmount > 0 && sidebarScroll > 0) sidebarScroll--;
+            return true;
+        } else {
+            if (verticalAmount < 0) gridScroll++;
+            else if (verticalAmount > 0 && gridScroll > 0) gridScroll--;
+            return true;
+        }
+    }
+
+    @Override
+    public void close() {
+        if (this.client != null) this.client.setScreen(this.parent);
+    }
+}
 
