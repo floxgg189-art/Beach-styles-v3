@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "beachstyles",
+  "version": "${version}",
+  "name": "Beach Styles",
+  "description": "Mix textures from many texture packs: Crystals, Anchors, Armor, Glint, Obsidian, Fire and Ancient Debris - each from a different pack.",
+  "authors": ["Beach"],
+  "license": "MIT",
+  "icon": "assets/beachstyles/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.beachstyles.mod.BeachStylesClient"]
+  },
+  "mixins": ["beachstyles.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
